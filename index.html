@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicios Lineales - Visual Studio</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+            max-width: 800px;
+            margin: auto;
+        }
+        h1 { text-align: center; color: #1e293b; }
+        .card {
+            background: #fff;
+            padding: 18px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .card h3 { margin-top: 0; color: #2563eb; }
+        label { display: block; margin: 8px 0 4px; font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover { background-color: #1d4ed8; }
+        .resultado {
+            margin-top: 12px;
+            padding: 10px;
+            background: #e2e8f0;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Ejercicios Lineales de Programación</h1>
+
+    <!-- 1. Salario con descuentos -->
+    <div class="card">
+        <h3>1. Cálculo de Salario con Descuento (4% Salud, 7% Pensión)</h3>
+        <label>Salario Base ($):</label>
+        <input type="number" id="salario_base" placeholder="Ej: 1500000">
+        <button onclick="ejercicio1()">Calcular Salario</button>
+        <div id="res1" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 2. Área del Triángulo -->
+    <div class="card">
+        <h3>2. Área de un Triángulo [a = (b * h) / 2]</h3>
+        <label>Base (b):</label>
+        <input type="number" id="base" placeholder="Ej: 10">
+        <label>Altura (h):</label>
+        <input type="number" id="altura" placeholder="Ej: 5">
+        <button onclick="ejercicio2()">Calcular Área</button>
+        <div id="res2" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 3. Operaciones Básicas -->
+    <div class="card">
+        <h3>3. Operaciones Aritméticas (Suma, Resta, Multiplicación, División, Módulo)</h3>
+        <label>Número 1:</label>
+        <input type="number" id="num1" placeholder="Ej: 12">
+        <label>Número 2:</label>
+        <input type="number" id="num2" placeholder="Ej: 5">
+        <button onclick="ejercicio3()">Calcular Operaciones</button>
+        <div id="res3" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 4. Sueldo Mensual con Horas Extras -->
+    <div class="card">
+        <h3>4. Sueldo Mensual con Horas Normais y Extras</h3>
+        <label>Horas Normales Trabajadas:</label>
+        <input type="number" id="hn" placeholder="Ej: 160">
+        <label>Valor Hora Normal ($):</label>
+        <input type="number" id="vhn" placeholder="Ej: 10000">
+        <label>Horas Extras Trabajadas:</label>
+        <input type="number" id="he" placeholder="Ej: 10">
+        <label>Valor Hora Extra ($):</label>
+        <input type="number" id="vhe" placeholder="Ej: 15000">
+        <button onclick="ejercicio4()">Calcular Sueldo</button>
+        <div id="res4" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 5. IVA y Precio del Producto -->
+    <div class="card">
+        <h3>5. Cálculo del IVA y Total a Pagar</h3>
+        <label>Precio del Producto sin IVA ($):</label>
+        <input type="number" id="precio" placeholder="Ej: 50000">
+        <button onclick="ejercicio5()">Calcular IVA</button>
+        <div id="res5" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 6. Porcentaje de Alumnos Hombres y Mujeres -->
+    <div class="card">
+        <h3>6. Porcentaje de Alumnos Hombres y Mujeres</h3>
+        <label>Cantidad de Hombres:</label>
+        <input type="number" id="hombres" placeholder="Ej: 15">
+        <label>Cantidad de Mujeres:</label>
+        <input type="number" id="mujeres" placeholder="Ej: 25">
+        <button onclick="ejercicio6()">Calcular Porcentajes</button>
+        <div id="res6" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <!-- 7. Promedio de 3 Notas (Rango 1 a 5) -->
+    <div class="card">
+        <h3>7. Promedio de 3 Notas (Rango 1.0 - 5.0)</h3>
+        <label>Nota 1:</label>
+        <input type="number" id="n1" step="0.1" min="1" max="5" placeholder="Ej: 4.5">
+        <label>Nota 2:</label>
+        <input type="number" id="n2" step="0.1" min="1" max="5" placeholder="Ej: 3.8">
+        <label>Nota 3:</label>
+        <input type="number" id="n3" step="0.1" min="1" max="5" placeholder="Ej: 5.0">
+        <button onclick="ejercicio7()">Calcular Promedio</button>
+        <div id="res7" class="resultado">Resultado aquí...</div>
+    </div>
+
+    <script>
+        // 1. Salario con descuentos
+        function ejercicio1() {
+            let salario = parseFloat(document.getElementById('salario_base').value);
+            if (isNaN(salario)) return alert("Ingrese un salario válido");
+            let salud = salario * 0.04;
+            let pension = salario * 0.07;
+            let salarioNeto = salario - (salud + pension);
+            document.getElementById('res1').innerHTML = 
+                `Salario Bruto: $${salario}<br>` +
+                `Descuento Salud (4%): $${salud}<br>` +
+                `Descuento Pensión (7%): $${pension}<br>` +
+                `Salario Neto a Recibir: $${salarioNeto}`;
+        }
+
+        // 2. Área del triángulo
+        function ejercicio2() {
+            let b = parseFloat(document.getElementById('base').value);
+            let h = parseFloat(document.getElementById('altura').value);
+            if (isNaN(b) || isNaN(h)) return alert("Ingrese base y altura válidas");
+            let area = (b * h) / 2;
+            document.getElementById('res2').innerText = `El área del triángulo es: ${area}`;
+        }
+
+        // 3. Operaciones de 2 números
+        function ejercicio3() {
+            let n1 = parseFloat(document.getElementById('num1').value);
+            let n2 = parseFloat(document.getElementById('num2').value);
+            if (isNaN(n1) || isNaN(n2)) return alert("Ingrese ambos números");
+            let suma = n1 + n2;
+            let resta = n1 - n2;
+            let mult = n1 * n2;
+            let div = n2 !== 0 ? (n1 / n2).toFixed(2) : "No se puede dividir por 0";
+            let mod = n2 !== 0 ? (n1 % n2) : "No definido";
+            document.getElementById('res3').innerHTML = 
+                `Suma: ${suma} | Resta: ${resta} | Multiplicación: ${mult} | División: ${div} | Módulo: ${mod}`;
+        }
+
+        // 4. Sueldo con Horas Extras
+        function ejercicio4() {
+            let hn = parseFloat(document.getElementById('hn').value) || 0;
+            let vhn = parseFloat(document.getElementById('vhn').value) || 0;
+            let he = parseFloat(document.getElementById('he').value) || 0;
+            let vhe = parseFloat(document.getElementById('vhe').value) || 0;
+            let totalHN = hn * vhn;
+            let totalHE = he * vhe;
+            let sueldoTotal = totalHN + totalHE;
+            document.getElementById('res4').innerHTML = 
+                `Pago Horas Normales: $${totalHN}<br>` +
+                `Pago Horas Extras: $${totalHE}<br>` +
+                `Sueldo Mensual Total: $${sueldoTotal}`;
+        }
+
+        // 5. IVA y total a pagar
+        function ejercicio5() {
+            let precio = parseFloat(document.getElementById('precio').value);
+            if (isNaN(precio)) return alert("Ingrese un precio válido");
+            let iva = precio * 0.19; // Se asume 19% de IVA
+            let total = precio + iva;
+            document.getElementById('res5').innerHTML = 
+                `Precio sin IVA: $${precio}<br>` +
+                `Valor del IVA (19%): $${iva}<br>` +
+                `Total a Pagar: $${total}`;
+        }
+
+        // 6. Porcentaje Hombres y Mujeres
+        function ejercicio6() {
+            let h = parseInt(document.getElementById('hombres').value) || 0;
+            let m = parseInt(document.getElementById('mujeres').value) || 0;
+            let total = h + m;
+            if (total === 0) return alert("Ingrese al menos un alumno");
+            let pctH = ((h / total) * 100).toFixed(2);
+            let pctM = ((m / total) * 100).toFixed(2);
+            document.getElementById('res6').innerHTML = 
+                `Total de Alumnos: ${total}<br>` +
+                `Porcentaje Hombres: ${pctH}%<br>` +
+                `Porcentaje Mujeres: ${pctM}%`;
+        }
+
+        // 7. Promedio de 3 notas
+        function ejercicio7() {
+            let n1 = parseFloat(document.getElementById('n1').value);
+            let n2 = parseFloat(document.getElementById('n2').value);
+            let n3 = parseFloat(document.getElementById('n3').value);
+            if (isNaN(n1) || isNaN(n2) || isNaN(n3)) return alert("Ingrese las 3 notas");
+            if (n1 < 1 || n1 > 5 || n2 < 1 || n2 > 5 || n3 < 1 || n3 > 5) {
+                return alert("Las notas deben estar en el rango de 1 a 5");
+            }
+            let promedio = ((n1 + n2 + n3) / 3).toFixed(2);
+            document.getElementById('res7').innerText = `El promedio del alumno es: ${promedio}`;
+        }
+    </script>
+</body>
+</html>
